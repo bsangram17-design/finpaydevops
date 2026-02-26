@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payments
+      version: green
+  template:
+    metadata:
+      labels:
+        app: payments
+        version: green
+    spec:
+      containers:
+      - name: payments
+        image: bsan17/payments-service:v2
+        ports:
+        - containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 10
