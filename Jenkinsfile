@@ -8,12 +8,6 @@ pipeline {
 
     stages {
 
-        stage('Clone') {
-            steps {
-                git 'https://github.com/bsangram17-design/finpaydevops.git'
-            }
-        }
-
         stage('Build Image') {
             steps {
                 sh 'docker build -t $DOCKER_IMAGE:$TAG payments-service/'
