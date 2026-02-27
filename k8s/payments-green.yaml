@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: payments
-        image: bsan17/payments-service:v2
+        image: IMAGE_PLACEHOLDER
         ports:
         - containerPort: 5000
         readinessProbe:
